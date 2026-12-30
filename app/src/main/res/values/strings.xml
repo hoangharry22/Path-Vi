@@ -175,4 +175,18 @@
     <string name="btn_resume">RESUME</string>
     <string name="label_paused">Step counting paused</string>
     <string name="widget_paused">PAUSED</string>
+
+    <string name="label_widget_style">WIDGET STYLE</string>
+    <string name="widget_style_ring">Ring</string>
+    <string name="widget_style_wave">Wave</string>
+    <string name="widget_style_week">Week</string>
+    <string name="widget_style_classic">Classic</string>
+    <string name="widget_steps_left">%s steps left</string>
+    <string name="widget_steps_left_short">%s left</string>
+    <string name="widget_goal_reached">Goal reached</string>
+    <string name="widget_goal_reached_short">Reached</string>
+    <string name="widget_steps_today">steps today</string>
+    <string name="widget_state_paused">Paused</string>
+    <string name="widget_pause">Pause</string>
+    <string name="widget_resume">Resume</string>
 </resources>

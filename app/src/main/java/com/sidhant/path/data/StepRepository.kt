@@ -98,6 +98,9 @@ class StepRepository(private val context: Context) {
     fun getBackgroundDirection(): String = prefs.getString("background_direction", "vertical") ?: "vertical"
     fun setBackgroundDirection(direction: String) = prefs.edit().putString("background_direction", direction).apply()
 
+    fun getWidgetStyle(): String = prefs.getString("widget_style", "ring") ?: "ring"
+    fun setWidgetStyle(style: String) = prefs.edit().putString("widget_style", style).apply()
+
     fun getAccentColorName(): String = prefs.getString("accent_color", "Lime") ?: "Lime"
     fun setAccentColorName(name: String) = prefs.edit().putString("accent_color", name).apply()
 

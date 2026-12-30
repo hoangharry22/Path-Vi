@@ -473,6 +473,14 @@ fun SettingsScreen(
 
                     Spacer(modifier = Modifier.height(20.dp))
 
+                    WidgetStyleSection(
+                        repository = repository,
+                        revision = restoreCount,
+                        onChanged = onThemeOrAccentChanged
+                    )
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
                     Text(
                         text = stringResource(R.string.label_language),
                         fontSize = 11.sp,

@@ -173,4 +173,18 @@
     <string name="btn_resume">TIẾP TỤC</string>
     <string name="label_paused">Đang tạm dừng đếm bước</string>
     <string name="widget_paused">ĐANG TẠM DỪNG</string>
+
+    <string name="label_widget_style">KIỂU WIDGET</string>
+    <string name="widget_style_ring">Vòng sáng</string>
+    <string name="widget_style_wave">Làn sóng</string>
+    <string name="widget_style_week">Nhịp tuần</string>
+    <string name="widget_style_classic">Cơ bản</string>
+    <string name="widget_steps_left">Còn %s bước</string>
+    <string name="widget_steps_left_short">Còn %s</string>
+    <string name="widget_goal_reached">Đã đạt mục tiêu</string>
+    <string name="widget_goal_reached_short">Đã đạt</string>
+    <string name="widget_steps_today">bước hôm nay</string>
+    <string name="widget_state_paused">Tạm dừng</string>
+    <string name="widget_pause">Tạm dừng</string>
+    <string name="widget_resume">Tiếp tục</string>
 </resources>

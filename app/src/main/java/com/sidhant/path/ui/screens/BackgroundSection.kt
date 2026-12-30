@@ -224,7 +224,7 @@ private fun HueSlider(label: String, hue: Int, onHueChange: (Int) -> Unit) {
 }
 
 @Composable
-private fun SectionLabel(text: String) {
+internal fun SectionLabel(text: String) {
     Text(
         text = text,
         fontSize = 11.sp,
