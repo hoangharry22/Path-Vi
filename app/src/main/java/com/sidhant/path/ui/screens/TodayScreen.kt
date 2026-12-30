@@ -8,6 +8,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,8 +22,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.Icon
@@ -32,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -41,6 +47,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
@@ -100,6 +107,8 @@ fun TodayScreen(
     accentColorName: String,
     distanceUnit: String = "km",
     bmi: Bmi?,
+    isPaused: Boolean,
+    onTogglePause: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenGoalSetup: () -> Unit,
     onNavigateToStats: () -> Unit
@@ -147,6 +156,8 @@ fun TodayScreen(
             textColor = defaultTextColor,
             distanceUnit = distanceUnit,
             bmi = bmi,
+            isPaused = isPaused,
+            onTogglePause = onTogglePause,
             onOpenSettings = onOpenSettings,
             onOpenGoalSetup = onOpenGoalSetup,
             onNavigateToStats = onNavigateToStats
@@ -169,6 +180,8 @@ fun TodayScreen(
                 textColor = MaterialTheme.colorScheme.onPrimary,
                 distanceUnit = distanceUnit,
                 bmi = bmi,
+                isPaused = isPaused,
+                onTogglePause = onTogglePause,
                 onOpenSettings = onOpenSettings,
                 onOpenGoalSetup = onOpenGoalSetup,
                 onNavigateToStats = onNavigateToStats
@@ -187,6 +200,8 @@ private fun TodayForegroundContent(
     textColor: Color,
     distanceUnit: String = "km",
     bmi: Bmi?,
+    isPaused: Boolean,
+    onTogglePause: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenGoalSetup: () -> Unit,
     onNavigateToStats: () -> Unit
@@ -264,7 +279,7 @@ private fun TodayForegroundContent(
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = stringResource(R.string.label_daily_steps),
+                text = stringResource(if (isPaused) R.string.label_paused else R.string.label_daily_steps),
                 color = textColor,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Medium,
@@ -272,7 +287,7 @@ private fun TodayForegroundContent(
             )
         }
 
-        Spacer(modifier = Modifier.height(36.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -300,6 +315,14 @@ private fun TodayForegroundContent(
                 color = textColor
             )
         }
+
+        Spacer(modifier = Modifier.height(20.dp))
+        PauseButton(
+            isPaused = isPaused,
+            color = textColor,
+            onClick = onTogglePause,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
 
         Spacer(modifier = Modifier.weight(1f))
 
@@ -340,6 +363,35 @@ private fun TodayForegroundContent(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun PauseButton(isPaused: Boolean, color: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(24.dp)
+    Row(
+        modifier = modifier
+            .height(48.dp)
+            .clip(shape)
+            .border(2.dp, color, shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 20.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
+            contentDescription = null,
+            tint = color,
+            modifier = Modifier.size(22.dp)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = stringResource(if (isPaused) R.string.btn_resume else R.string.btn_pause),
+            color = color,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = SpaceGroteskFontFamily
+        )
     }
 }
 

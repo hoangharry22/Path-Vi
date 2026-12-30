@@ -136,6 +136,11 @@ class MainActivity : AppCompatActivity() {
                                     accentColorName = accentColorName,
                                     distanceUnit = repository.getDistanceUnit(),
                                     bmi = Bmi.of(repository.getHeightCm(), repository.getWeightKg()),
+                                    isPaused = repository.isPaused(),
+                                    onTogglePause = {
+                                        StepTrackingService.togglePause(this@MainActivity)
+                                        refreshUiTrigger++
+                                    },
                                     onOpenSettings = { currentScreen = ScreenState.SETTINGS },
                                     onOpenGoalSetup = { currentScreen = ScreenState.GOAL_SETUP },
                                     onNavigateToStats = { currentTab = MainTab.STATS }

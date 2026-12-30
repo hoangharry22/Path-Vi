@@ -38,6 +38,15 @@ class StepRepository(private val context: Context) {
     fun isOnboardingComplete(): Boolean = prefs.getBoolean("onboarding_complete", false)
     fun setOnboardingComplete(complete: Boolean) = prefs.edit().putBoolean("onboarding_complete", complete).apply()
 
+    fun isPaused(): Boolean = prefs.getBoolean("tracking_paused", false)
+
+    /** Resuming also drops the sensor baseline, so steps taken during the pause are never added later. */
+    fun setPaused(paused: Boolean) {
+        val editor = prefs.edit().putBoolean("tracking_paused", paused)
+        if (!paused) editor.putInt("last_sensor_total", -1)
+        editor.apply()
+    }
+
     fun getTodaySteps(): Int = prefs.getInt("today_steps", 0)
     fun setTodaySteps(steps: Int) = prefs.edit().putInt("today_steps", steps).apply()
 
@@ -347,7 +356,7 @@ class StepRepository(private val context: Context) {
             val keys = json.keys()
             while (keys.hasNext()) {
                 val key = keys.next()
-                if (key == "last_sensor_total") continue
+                if (key == "last_sensor_total" || key == "tracking_paused") continue
                 when (val value = json.get(key)) {
                     is Boolean -> editor.putBoolean(key, value)
                     is Number -> editor.putInt(key, value.toInt())

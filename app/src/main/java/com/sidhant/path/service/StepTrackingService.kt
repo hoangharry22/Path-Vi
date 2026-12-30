@@ -18,6 +18,7 @@ import android.os.IBinder
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.updateAll
 import com.sidhant.path.MainActivity
@@ -63,7 +64,7 @@ class StepTrackingService : Service(), SensorEventListener {
         healthConnectManager = HealthConnectManager(this)
         motionDetector = MotionDetector(this)
         motionDetector.setSensitivity(repository.getMotionSensitivity())
-        motionDetector.start()
+        applyPauseState()
 
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         stepCounterSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
@@ -90,10 +91,23 @@ class StepTrackingService : Service(), SensorEventListener {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         reloadMotionSensitivity()
+        applyPauseState()
         startForegroundServiceInternal()
         throttleUpdates(force = true)
+        onStepsUpdatedListener?.invoke()
         repository.checkAndPerformAutoBackup()
         return START_STICKY
+    }
+
+    private var isMotionDetectorRunning = false
+
+    /** Motion detection is the costly part, so it is switched off during a pause. */
+    private fun applyPauseState() {
+        val shouldRun = !repository.isPaused()
+        if (shouldRun == isMotionDetectorRunning) return
+        isMotionDetectorRunning = shouldRun
+        pendingVehicleSteps = 0
+        if (shouldRun) motionDetector.start() else motionDetector.stop()
     }
 
     fun reloadMotionSensitivity() {
@@ -127,7 +141,18 @@ class StepTrackingService : Service(), SensorEventListener {
 
     override fun onSensorChanged(event: SensorEvent?) {
         event ?: return
-        repository.handleDateChangeIfNeeded()
+        val isNewDay = repository.handleDateChangeIfNeeded()
+
+        if (repository.isPaused()) {
+            if (event.sensor.type == Sensor.TYPE_STEP_COUNTER) {
+                repository.setLastSensorTotal(event.values[0].toInt())
+            }
+            if (isNewDay) {
+                throttleUpdates(force = true)
+                onStepsUpdatedListener?.invoke()
+            }
+            return
+        }
 
         if (event.sensor.type == Sensor.TYPE_STEP_COUNTER) {
             val totalSteps = event.values[0].toInt()
@@ -239,7 +264,10 @@ class StepTrackingService : Service(), SensorEventListener {
         val title: String
         val content: String
 
-        if (steps >= goal) {
+        if (repository.isPaused()) {
+            title = getString(R.string.label_paused)
+            content = getString(R.string.notif_tracking_content, formatNumber(steps), formatNumber(goal), progress)
+        } else if (steps >= goal) {
             title = getString(R.string.notif_goal_achieved_title)
             content = getString(R.string.notif_goal_achieved_content, formatNumber(steps))
         } else {
@@ -289,5 +317,17 @@ class StepTrackingService : Service(), SensorEventListener {
     companion object {
         const val CHANNEL_ID = "path_step_tracking"
         const val NOTIFICATION_ID = 888
+
+        /** Shared by the app and the widget. The service may not be running when the widget is tapped. */
+        fun togglePause(context: Context) {
+            val repository = StepRepository(context)
+            if (!repository.isOnboardingComplete()) return
+            repository.setPaused(!repository.isPaused())
+            try {
+                ContextCompat.startForegroundService(context, Intent(context, StepTrackingService::class.java))
+            } catch (_: Exception) {
+                // Not allowed to start now; the stored state applies as soon as the service runs again.
+            }
+        }
     }
 }

@@ -170,4 +170,9 @@
     <string name="direction_vertical">VERTICAL</string>
     <string name="direction_horizontal">HORIZONTAL</string>
     <string name="direction_diagonal">DIAGONAL</string>
+
+    <string name="btn_pause">PAUSE</string>
+    <string name="btn_resume">RESUME</string>
+    <string name="label_paused">Step counting paused</string>
+    <string name="widget_paused">PAUSED</string>
 </resources>

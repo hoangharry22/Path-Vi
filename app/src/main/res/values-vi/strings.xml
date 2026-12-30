@@ -168,4 +168,9 @@
     <string name="direction_vertical">DỌC</string>
     <string name="direction_horizontal">NGANG</string>
     <string name="direction_diagonal">CHÉO</string>
+
+    <string name="btn_pause">TẠM DỪNG</string>
+    <string name="btn_resume">TIẾP TỤC</string>
+    <string name="label_paused">Đang tạm dừng đếm bước</string>
+    <string name="widget_paused">ĐANG TẠM DỪNG</string>
 </resources>
