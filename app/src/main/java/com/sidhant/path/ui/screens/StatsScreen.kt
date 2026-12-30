@@ -25,7 +25,6 @@ import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DirectionsRun
 import androidx.compose.material.icons.rounded.DirectionsWalk
 import androidx.compose.material.icons.rounded.EmojiEvents
-import androidx.compose.material.icons.rounded.LocalCafe
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.NightsStay
@@ -45,12 +44,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sidhant.path.R
+import com.sidhant.path.ui.theme.accentOnBackground
+import com.sidhant.path.ui.theme.appBackground
 import com.sidhant.path.data.DailyStepRecord
 import com.sidhant.path.ui.theme.SpaceGroteskFontFamily
 import com.sidhant.path.ui.theme.getAccentColor
@@ -86,7 +86,7 @@ fun StatsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .appBackground()
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -110,14 +110,6 @@ fun StatsScreen(
             EncouragementSection(
                 todaySteps = todaySteps,
                 goal = goal,
-                cardBg = cardBg,
-                textColor = textColor,
-                accentColor = accentColor
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            BuyMeACoffeeButton(
                 cardBg = cardBg,
                 textColor = textColor,
                 accentColor = accentColor
@@ -253,7 +245,7 @@ private fun HeaderRow(
                 fontWeight = FontWeight.Bold,
                 fontFamily = SpaceGroteskFontFamily,
                 letterSpacing = 1.2.sp,
-                color = Color.Gray
+                color = textColor.copy(alpha = 0.65f)
             )
             Spacer(modifier = Modifier.height(8.dp))
             Row(modifier = Modifier.fillMaxWidth()) {
@@ -326,47 +318,6 @@ private fun EncouragementSection(
                 color = textColor
             )
         }
-    }
-}
-
-@Composable
-private fun BuyMeACoffeeButton(
-    cardBg: Color,
-    textColor: Color,
-    accentColor: Color
-) {
-    val uriHandler = LocalUriHandler.current
-    Button(
-        onClick = {
-            try {
-                uriHandler.openUri("https://ko-fi.com/sidhant947")
-            } catch (_: Exception) {
-            }
-        },
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(52.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = cardBg,
-            contentColor = textColor
-        ),
-        elevation = ButtonDefaults.buttonElevation(0.dp)
-    ) {
-        Icon(
-            imageVector = Icons.Rounded.LocalCafe,
-            contentDescription = null,
-            tint = accentColor,
-            modifier = Modifier.size(20.dp)
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = stringResource(R.string.btn_buy_me_a_coffee),
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = SpaceGroteskFontFamily,
-            color = textColor
-        )
     }
 }
 
@@ -866,7 +817,7 @@ private fun HistoryListSection(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         fontFamily = SpaceGroteskFontFamily,
-                        color = Color.Gray
+                        color = textColor.copy(alpha = 0.65f)
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
@@ -882,7 +833,7 @@ private fun HistoryListSection(
                     fontSize = 22.sp,
                     fontWeight = FontWeight.SemiBold,
                     fontFamily = SpaceGroteskFontFamily,
-                    color = accentColor
+                    color = accentOnBackground(accentColor)
                 )
             }
         }

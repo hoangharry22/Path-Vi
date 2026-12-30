@@ -42,7 +42,6 @@
     <string name="encouragement_goal_smashed">Tuyệt vời! Bạn đã đạt mục tiêu.</string>
     <string name="encouragement_almost_there">Sắp tới đích rồi! Cố lên nào.</string>
     <string name="encouragement_keep_walking">Đi bộ một chút nhé! Bạn làm được mà.</string>
-    <string name="btn_buy_me_a_coffee">Mời tác giả một ly cà phê</string>
     <string name="label_activity">HOẠT ĐỘNG</string>
     <string name="format_activity_goal">Mục tiêu: %s</string>
     <string name="day_initial_today">Nay</string>
@@ -101,18 +100,6 @@
     <string name="desc_manual_backup">Xuất lịch sử bước chân, kỷ lục và cài đặt ra file JSON, hoặc khôi phục từ bản sao lưu trước đó.</string>
     <string name="btn_export">XUẤT</string>
     <string name="btn_import">NHẬP</string>
-    <string name="section_background_diagnostics">CHẠY NỀN</string>
-    <string name="label_aggressive_battery_saving">TIẾT KIỆM PIN QUÁ MỨC</string>
-    <string name="desc_aggressive_battery_saving">Nhiều hãng điện thoại Android thường tắt ứng dụng đếm bước chạy nền. Hãy làm theo hướng dẫn cho máy của bạn để việc đếm bước không bị gián đoạn:</string>
-    <string name="device_google_pixel">Google Pixel</string>
-    <string name="desc_google_pixel">Cài đặt &gt; Ứng dụng &gt; Path &gt; Pin &gt; Chọn \'Không hạn chế\'.</string>
-    <string name="device_samsung">Samsung</string>
-    <string name="desc_samsung">Cài đặt &gt; Pin &gt; Giới hạn sử dụng trong nền &gt; Đảm bảo Path không nằm trong danh sách ứng dụng ở chế độ ngủ.</string>
-    <string name="device_xiaomi">Xiaomi / Redmi</string>
-    <string name="desc_xiaomi">Thông tin ứng dụng &gt; Trình tiết kiệm pin &gt; Chọn \'Không hạn chế\'.</string>
-    <string name="device_oneplus">OnePlus</string>
-    <string name="desc_oneplus">Cài đặt &gt; Ứng dụng &gt; Quản lý ứng dụng &gt; Path &gt; Mức sử dụng pin &gt; Bật \'Cho phép hoạt động trong nền\'.</string>
-    <string name="btn_dontkillmyapp_guide">HƯỚNG DẪN TẠI DONTKILLMYAPP.COM</string>
     <string name="toast_backup_exported">Đã xuất bản sao lưu</string>
     <string name="toast_backup_export_failed">Không xuất được bản sao lưu</string>
     <string name="toast_backup_restored">Đã khôi phục bản sao lưu</string>
@@ -145,7 +132,7 @@
     <string name="section_body">CHỈ SỐ CƠ THỂ</string>
     <string name="label_height_cm">CHIỀU CAO (CM)</string>
     <string name="label_weight_kg">CÂN NẶNG (KG)</string>
-    <string name="desc_body">Dùng để ước tính quãng đường và calo. Để trống sẽ dùng mức trung bình 170 cm và 70 kg. Chỉ lưu trên máy này.</string>
+    <string name="desc_body">Dùng để ước tính quãng đường, calo và tính BMI. BMI theo thang dành cho người châu Á từ 18 tuổi trở lên. Nếu để trống, quãng đường và calo tính theo 170 cm và 70 kg. Chỉ lưu trên máy này.</string>
     <string name="error_height">Chiều cao phải từ %1$d đến %2$d cm.</string>
     <string name="error_weight">Cân nặng phải từ %1$d đến %2$d kg.</string>
     <string name="format_step_length">Độ dài bước ước tính: %d cm</string>
@@ -159,4 +146,26 @@
     <string name="badge_all_earned">Đã đạt mọi huy hiệu!</string>
     <string name="cd_badge_earned">%s, đã đạt</string>
     <string name="cd_badge_locked">%s, chưa đạt</string>
+
+    <string name="label_bmi">BMI</string>
+    <string name="bmi_underweight">Thiếu cân</string>
+    <string name="bmi_normal">Đủ cân</string>
+    <string name="bmi_overweight">Thừa cân</string>
+    <string name="bmi_obese">Béo phì</string>
+    <string name="bmi_missing">Chạm để nhập chiều cao và cân nặng.</string>
+    <string name="label_background">MÀU NỀN</string>
+    <string name="background_none">Đơn sắc</string>
+    <string name="background_sunset">Hoàng hôn</string>
+    <string name="background_ocean">Đại dương</string>
+    <string name="background_forest">Rừng xanh</string>
+    <string name="background_lavender">Oải hương</string>
+    <string name="background_blossom">Hoa đào</string>
+    <string name="background_midnight">Đêm khuya</string>
+    <string name="background_custom">Tự chọn</string>
+    <string name="label_gradient_start">MÀU THỨ NHẤT</string>
+    <string name="label_gradient_end">MÀU THỨ HAI</string>
+    <string name="label_gradient_direction">HƯỚNG CHUYỂN MÀU</string>
+    <string name="direction_vertical">DỌC</string>
+    <string name="direction_horizontal">NGANG</string>
+    <string name="direction_diagonal">CHÉO</string>
 </resources>

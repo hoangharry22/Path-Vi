@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import com.sidhant.path.data.Bmi
 import com.sidhant.path.data.StepRepository
 import com.sidhant.path.service.StepTrackingService
 import com.sidhant.path.ui.screens.GoalSetupScreen
@@ -25,6 +26,7 @@ import com.sidhant.path.ui.screens.StatsScreen
 import com.sidhant.path.ui.screens.TodayScreen
 import com.sidhant.path.ui.screens.WelcomeScreen
 import com.sidhant.path.ui.theme.PathTheme
+import com.sidhant.path.ui.theme.resolveBackground
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -73,6 +75,8 @@ class MainActivity : AppCompatActivity() {
             var themeMode by remember { mutableStateOf(repository.getThemeMode()) }
             var accentColorName by remember { mutableStateOf(repository.getAccentColorName()) }
 
+            var background by remember { mutableStateOf(loadBackground()) }
+
             var currentScreen by rememberSaveable {
                 mutableStateOf(
                     if (!repository.isOnboardingComplete()) ScreenState.WELCOME
@@ -85,7 +89,7 @@ class MainActivity : AppCompatActivity() {
             @Suppress("UNUSED_VARIABLE")
             val dummyTrigger = refreshUiTrigger
 
-            PathTheme(themeMode = themeMode, accentColorName = accentColorName) {
+            PathTheme(themeMode = themeMode, accentColorName = accentColorName, background = background) {
                 when (currentScreen) {
                     ScreenState.WELCOME -> {
                         WelcomeScreen(
@@ -131,6 +135,8 @@ class MainActivity : AppCompatActivity() {
                                     activeMinutes = repository.getActiveMinutes(repository.getTodaySteps()),
                                     accentColorName = accentColorName,
                                     distanceUnit = repository.getDistanceUnit(),
+                                    bmi = Bmi.of(repository.getHeightCm(), repository.getWeightKg()),
+                                    onOpenSettings = { currentScreen = ScreenState.SETTINGS },
                                     onOpenGoalSetup = { currentScreen = ScreenState.GOAL_SETUP },
                                     onNavigateToStats = { currentTab = MainTab.STATS }
                                 )
@@ -179,6 +185,7 @@ class MainActivity : AppCompatActivity() {
                             onThemeOrAccentChanged = {
                                 themeMode = repository.getThemeMode()
                                 accentColorName = repository.getAccentColorName()
+                                background = loadBackground()
                                 trackingService?.reloadMotionSensitivity()
                                 trackingService?.updateNotification()
                                 trackingService?.updateWidget()
@@ -190,6 +197,13 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    private fun loadBackground() = resolveBackground(
+        style = repository.getBackgroundStyle(),
+        startHue = repository.getBackgroundStartHue(),
+        endHue = repository.getBackgroundEndHue(),
+        directionId = repository.getBackgroundDirection()
+    )
 
     private fun startStepService() {
         val serviceIntent = Intent(this, StepTrackingService::class.java)

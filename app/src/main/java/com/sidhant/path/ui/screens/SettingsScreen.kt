@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -32,7 +34,6 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBackIos
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.material.icons.rounded.AccessibilityNew
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.DeveloperMode
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Palette
@@ -47,11 +48,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -70,6 +70,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sidhant.path.R
+import com.sidhant.path.ui.theme.accentOnBackground
+import com.sidhant.path.ui.theme.appBackground
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -108,6 +110,7 @@ fun SettingsScreen(
     var weekendGoalText by remember { mutableStateOf(repository.getGoalWeekend().toString()) }
 
     var motionSensitivity by remember { mutableStateOf(repository.getMotionSensitivity()) }
+    var restoreCount by remember { mutableIntStateOf(0) }
     var heightText by remember { mutableStateOf(measurementText(repository.getHeightCm())) }
     var weightText by remember { mutableStateOf(measurementText(repository.getWeightKg())) }
     var selectedDistanceUnit by remember { mutableStateOf(repository.getDistanceUnit()) }
@@ -197,6 +200,7 @@ fun SettingsScreen(
                 flexibleGoals = repository.isFlexibleGoalsEnabled()
                 weekdayGoalText = repository.getGoalWeekday().toString()
                 weekendGoalText = repository.getGoalWeekend().toString()
+                restoreCount++
                 heightText = measurementText(repository.getHeightCm())
                 weightText = measurementText(repository.getWeightKg())
                 selectedDistanceUnit = repository.getDistanceUnit()
@@ -219,8 +223,10 @@ fun SettingsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .appBackground()
             .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
     ) {
         Box(
             modifier = Modifier
@@ -459,6 +465,14 @@ fun SettingsScreen(
 
                     Spacer(modifier = Modifier.height(20.dp))
 
+                    BackgroundSection(
+                        repository = repository,
+                        revision = restoreCount,
+                        onChanged = onThemeOrAccentChanged
+                    )
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
                     Text(
                         text = stringResource(R.string.label_language),
                         fontSize = 11.sp,
@@ -561,13 +575,12 @@ fun SettingsScreen(
                             fontFamily = SpaceGroteskFontFamily,
                             color = primaryTextColor
                         )
-                        Switch(
+                        PathSwitch(
                             checked = flexibleGoals,
                             onCheckedChange = {
                                 flexibleGoals = it
                                 repository.setFlexibleGoalsEnabled(it)
-                            },
-                            colors = SwitchDefaults.colors(checkedThumbColor = currentAccentColor)
+                            }
                         )
                     }
 
@@ -772,7 +785,7 @@ fun SettingsScreen(
                                 )
                             }
                             Spacer(modifier = Modifier.width(12.dp))
-                            Switch(
+                            PathSwitch(
                                 checked = healthConnectEnabled,
                                 onCheckedChange = { checked ->
                                     if (checked) {
@@ -789,8 +802,7 @@ fun SettingsScreen(
                                         healthConnectEnabled = false
                                         repository.setHealthConnectEnabled(false)
                                     }
-                                },
-                                colors = SwitchDefaults.colors(checkedThumbColor = currentAccentColor)
+                                }
                             )
                         }
                         HorizontalDivider(
@@ -820,7 +832,7 @@ fun SettingsScreen(
                                 )
                             }
                             Spacer(modifier = Modifier.width(12.dp))
-                            Switch(
+                            PathSwitch(
                                 checked = healthConnectCaloriesEnabled,
                                 onCheckedChange = { checked ->
                                     if (checked) {
@@ -837,8 +849,7 @@ fun SettingsScreen(
                                         healthConnectCaloriesEnabled = false
                                         repository.setHealthConnectCaloriesEnabled(false)
                                     }
-                                },
-                                colors = SwitchDefaults.colors(checkedThumbColor = currentAccentColor)
+                                }
                             )
                         }
                     }
@@ -883,7 +894,7 @@ fun SettingsScreen(
                             )
                         }
                         Spacer(modifier = Modifier.width(12.dp))
-                        Switch(
+                        PathSwitch(
                             checked = autoBackupEnabled,
                             onCheckedChange = { checked ->
                                 if (checked) {
@@ -899,8 +910,7 @@ fun SettingsScreen(
                                     autoBackupEnabled = false
                                     repository.setAutoBackupEnabled(false)
                                 }
-                            },
-                            colors = SwitchDefaults.colors(checkedThumbColor = currentAccentColor)
+                            }
                         )
                     }
 
@@ -1007,74 +1017,6 @@ fun SettingsScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
-
-            SectionHeader(stringResource(R.string.section_background_diagnostics), Icons.Rounded.DeveloperMode, currentAccentColor)
-            Spacer(modifier = Modifier.height(12.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(cardColor, shape = RoundedCornerShape(20.dp))
-                    .padding(16.dp)
-            ) {
-                Column {
-                    Text(
-                        text = stringResource(R.string.label_aggressive_battery_saving),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = SpaceGroteskFontFamily,
-                        color = primaryTextColor
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.desc_aggressive_battery_saving),
-                        fontSize = 12.sp,
-                        fontFamily = SpaceGroteskFontFamily,
-                        color = Color.Gray,
-                        lineHeight = 16.sp
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    DiagnosticItem(
-                        stringResource(R.string.device_google_pixel),
-                        stringResource(R.string.desc_google_pixel),
-                        primaryTextColor
-                    )
-                    DiagnosticItem(
-                        stringResource(R.string.device_samsung),
-                        stringResource(R.string.desc_samsung),
-                        primaryTextColor
-                    )
-                    DiagnosticItem(
-                        stringResource(R.string.device_xiaomi),
-                        stringResource(R.string.desc_xiaomi),
-                        primaryTextColor
-                    )
-                    DiagnosticItem(
-                        stringResource(R.string.device_oneplus),
-                        stringResource(R.string.desc_oneplus),
-                        primaryTextColor
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    OutlinedButton(
-                        onClick = {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://dontkillmyapp.com"))
-                            context.startActivity(intent)
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.btn_dontkillmyapp_guide),
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 13.sp,
-                            fontFamily = SpaceGroteskFontFamily,
-                            letterSpacing = 1.0.sp,
-                            color = primaryTextColor
-                        )
-                    }
-                }
-            }
-
             Spacer(modifier = Modifier.height(40.dp))
         }
     }
@@ -1083,7 +1025,7 @@ fun SettingsScreen(
 @Composable
 private fun SectionHeader(title: String, icon: ImageVector, accentColor: Color) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(imageVector = icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(20.dp))
+        Icon(imageVector = icon, contentDescription = null, tint = accentOnBackground(accentColor), modifier = Modifier.size(20.dp))
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = title,
@@ -1091,7 +1033,7 @@ private fun SectionHeader(title: String, icon: ImageVector, accentColor: Color) 
             fontWeight = FontWeight.Bold,
             fontFamily = SpaceGroteskFontFamily,
             letterSpacing = 1.5.sp,
-            color = Color.Gray
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.65f)
         )
     }
 }
@@ -1209,27 +1151,6 @@ private fun InputField(
                     innerTextField()
                 }
             }
-        )
-    }
-}
-
-@Composable
-private fun DiagnosticItem(device: String, instruction: String, primaryColor: Color) {
-    Column(modifier = Modifier.padding(bottom = 12.dp)) {
-        Text(
-            text = device,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = SpaceGroteskFontFamily,
-            color = primaryColor
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = instruction,
-            fontSize = 12.sp,
-            fontFamily = SpaceGroteskFontFamily,
-            color = Color.Gray,
-            lineHeight = 16.sp
         )
     }
 }

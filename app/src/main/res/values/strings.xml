@@ -44,7 +44,6 @@
     <string name="encouragement_goal_smashed">Amazing work! Goal smashed.</string>
     <string name="encouragement_almost_there">Almost there! Keep pushing.</string>
     <string name="encouragement_keep_walking">Go for a walk! You can do it.</string>
-    <string name="btn_buy_me_a_coffee">Buy Me a Coffee</string>
     <string name="label_activity">ACTIVITY</string>
     <string name="format_activity_goal">Goal: %s</string>
     <string name="day_initial_today">T</string>
@@ -103,18 +102,6 @@
     <string name="desc_manual_backup">Export your step history, personal records, and settings to a JSON file, or restore from a previous backup.</string>
     <string name="btn_export">EXPORT</string>
     <string name="btn_import">IMPORT</string>
-    <string name="section_background_diagnostics">BACKGROUND DIAGNOSTICS</string>
-    <string name="label_aggressive_battery_saving">AGGRESSIVE BATTERY SAVING</string>
-    <string name="desc_aggressive_battery_saving">Android manufacturers frequently shut down background pedometers. Follow these steps for your device to ensure continuous tracking:</string>
-    <string name="device_google_pixel">Google Pixel</string>
-    <string name="desc_google_pixel">Settings &gt; Apps &gt; Path &gt; Battery &gt; Select \'Unrestricted\'.</string>
-    <string name="device_samsung">Samsung</string>
-    <string name="desc_samsung">Settings &gt; Battery &gt; Background usage limits &gt; Ensure Path is not in sleeping apps list.</string>
-    <string name="device_xiaomi">Xiaomi / Redmi</string>
-    <string name="desc_xiaomi">App Info &gt; Battery Saver &gt; Select \'No restrictions\'.</string>
-    <string name="device_oneplus">OnePlus</string>
-    <string name="desc_oneplus">Settings &gt; Apps &gt; App management &gt; Path &gt; Battery usage &gt; Enable \'Allow background activity\'.</string>
-    <string name="btn_dontkillmyapp_guide">DONTKILLMYAPP.COM GUIDE</string>
     <string name="toast_backup_exported">Backup exported successfully</string>
     <string name="toast_backup_export_failed">Failed to export backup</string>
     <string name="toast_backup_restored">Backup restored successfully</string>
@@ -147,7 +134,7 @@
     <string name="section_body">BODY MEASUREMENTS</string>
     <string name="label_height_cm">HEIGHT (CM)</string>
     <string name="label_weight_kg">WEIGHT (KG)</string>
-    <string name="desc_body">Used to estimate distance and calories. Leave blank to use the averages of 170 cm and 70 kg. Stored only on this device.</string>
+    <string name="desc_body">Used to estimate distance and calories, and to calculate BMI. BMI uses the scale for Asian adults (18 and over). If blank, distance and calories use 170 cm and 70 kg. Stored only on this device.</string>
     <string name="error_height">Height must be between %1$d and %2$d cm.</string>
     <string name="error_weight">Weight must be between %1$d and %2$d kg.</string>
     <string name="format_step_length">Estimated step length: %d cm</string>
@@ -161,4 +148,26 @@
     <string name="badge_all_earned">All badges earned!</string>
     <string name="cd_badge_earned">%s, earned</string>
     <string name="cd_badge_locked">%s, not earned yet</string>
+
+    <string name="label_bmi">BMI</string>
+    <string name="bmi_underweight">Underweight</string>
+    <string name="bmi_normal">Healthy weight</string>
+    <string name="bmi_overweight">Overweight</string>
+    <string name="bmi_obese">Obese</string>
+    <string name="bmi_missing">Tap to enter your height and weight.</string>
+    <string name="label_background">BACKGROUND</string>
+    <string name="background_none">Plain</string>
+    <string name="background_sunset">Sunset</string>
+    <string name="background_ocean">Ocean</string>
+    <string name="background_forest">Forest</string>
+    <string name="background_lavender">Lavender</string>
+    <string name="background_blossom">Blossom</string>
+    <string name="background_midnight">Midnight</string>
+    <string name="background_custom">Custom</string>
+    <string name="label_gradient_start">FIRST COLOR</string>
+    <string name="label_gradient_end">SECOND COLOR</string>
+    <string name="label_gradient_direction">DIRECTION</string>
+    <string name="direction_vertical">VERTICAL</string>
+    <string name="direction_horizontal">HORIZONTAL</string>
+    <string name="direction_diagonal">DIAGONAL</string>
 </resources>

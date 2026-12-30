@@ -42,6 +42,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sidhant.path.R
+import com.sidhant.path.ui.theme.accentOnBackground
+import com.sidhant.path.ui.theme.appBackground
 import com.sidhant.path.data.HistoryBucket
 import com.sidhant.path.data.HistoryPeriod
 import com.sidhant.path.data.HistorySummary
@@ -77,7 +79,7 @@ fun HistoryScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .appBackground()
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -336,9 +338,9 @@ private fun HistoryRow(title: String, distance: String, steps: Int, accentColor:
         Column(modifier = Modifier.weight(1f)) {
             HistoryText(text = title, size = 16, color = MaterialTheme.colorScheme.onBackground)
             Spacer(modifier = Modifier.height(2.dp))
-            HistoryText(text = distance, size = 12, color = Color.Gray)
+            HistoryText(text = distance, size = 12, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.65f))
         }
-        HistoryText(text = formatSteps(steps), size = 20, color = accentColor)
+        HistoryText(text = formatSteps(steps), size = 20, color = accentOnBackground(accentColor))
     }
 }
 

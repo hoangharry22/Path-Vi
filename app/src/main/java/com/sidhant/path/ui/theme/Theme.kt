@@ -1,14 +1,17 @@
 package com.sidhant.path.ui.theme
 
 import android.app.Activity
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
@@ -99,6 +102,7 @@ private val LightColorScheme = lightColorScheme(
 fun PathTheme(
     themeMode: String = "system",
     accentColorName: String = "Lime",
+    background: BackgroundGradient? = null,
     content: @Composable () -> Unit
 ) {
     val darkTheme = when (themeMode) {
@@ -110,6 +114,7 @@ fun PathTheme(
     val accentColor = getAccentColor(accentColorName)
     val baseScheme = if (darkTheme) DarkColorScheme else LightColorScheme
     val colorScheme = baseScheme.copy(
+        surface = if (background != null) baseScheme.surface.copy(alpha = 0.75f) else baseScheme.surface,
         primary = accentColor,
         onPrimary = if (accentColor == BlueAccent || accentColor.luminance() < 0.4f) Color.White else Color.Black
     )
@@ -119,17 +124,26 @@ fun PathTheme(
         SideEffect {
             val window = (view.context as? Activity)?.window
             if (window != null) {
-                window.statusBarColor = colorScheme.background.toArgb()
-                window.navigationBarColor = colorScheme.background.toArgb()
+                // Android 15+ always draws behind the system bars; do the same on older versions so
+                // that the background reaches the screen edges everywhere.
+                WindowCompat.setDecorFitsSystemWindows(window, false)
+                window.statusBarColor = Color.Transparent.toArgb()
+                window.navigationBarColor = Color.Transparent.toArgb()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    window.isNavigationBarContrastEnforced = false
+                }
                 WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
                 WindowCompat.getInsetsController(window, view).isAppearanceLightNavigationBars = !darkTheme
             }
         }
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = AppTypography,
-        content = content
-    )
+    val appBackground = background?.brush(darkTheme) ?: SolidColor(colorScheme.background)
+    CompositionLocalProvider(LocalAppBackground provides appBackground) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = AppTypography,
+            content = content
+        )
+    }
 }

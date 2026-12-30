@@ -77,6 +77,18 @@ class StepRepository(private val context: Context) {
     fun getThemeMode(): String = prefs.getString("theme_mode", "system") ?: "system"
     fun setThemeMode(mode: String) = prefs.edit().putString("theme_mode", mode).apply()
 
+    fun getBackgroundStyle(): String = prefs.getString("background_style", "none") ?: "none"
+    fun setBackgroundStyle(style: String) = prefs.edit().putString("background_style", style).apply()
+
+    fun getBackgroundStartHue(): Int = prefs.getInt("background_start_hue", 200)
+    fun setBackgroundStartHue(hue: Int) = prefs.edit().putInt("background_start_hue", hue).apply()
+
+    fun getBackgroundEndHue(): Int = prefs.getInt("background_end_hue", 300)
+    fun setBackgroundEndHue(hue: Int) = prefs.edit().putInt("background_end_hue", hue).apply()
+
+    fun getBackgroundDirection(): String = prefs.getString("background_direction", "vertical") ?: "vertical"
+    fun setBackgroundDirection(direction: String) = prefs.edit().putString("background_direction", direction).apply()
+
     fun getAccentColorName(): String = prefs.getString("accent_color", "Lime") ?: "Lime"
     fun setAccentColorName(name: String) = prefs.edit().putString("accent_color", name).apply()
 

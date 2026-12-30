@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.actionStartActivity
@@ -18,6 +19,7 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.state.updateAppWidgetState
@@ -32,6 +34,7 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.width
 import androidx.glance.state.GlanceStateDefinition
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.text.FontWeight
@@ -48,6 +51,9 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 
 class PathWidget : GlanceAppWidget() {
+    // The default mode always reports the minimum size, whatever the user resizes the widget to.
+    override val sizeMode: SizeMode = SizeMode.Exact
+
     override val stateDefinition: GlanceStateDefinition<*> = PreferencesGlanceStateDefinition
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
@@ -74,89 +80,88 @@ class PathWidget : GlanceAppWidget() {
         accentColor: Color
     ) {
         val context = LocalContext.current
+        val size = LocalSize.current
+        val isCompact = size.width < 200.dp
         val progress = if (goal > 0) (todaySteps.toFloat() / goal.toFloat()).coerceIn(0f, 1f) else 0f
         val remaining = goal - todaySteps
         val remainingText = if (remaining <= 0) context.getString(R.string.label_achieved) else context.getString(R.string.widget_remaining, formatNumber(remaining))
+        val steps = formatNumber(todaySteps)
+        val goalText = context.getString(R.string.widget_goal, formatNumber(goal))
 
-        val size = LocalSize.current
-        val fillHeight = (size.height.value * progress).dp
+        val barWidth = size.width - 26.dp
+        // Glance cannot shrink text to fit, so the size follows the space and the number of digits.
+        val stepsFontSize = minOf(
+            40f,
+            barWidth.value / (steps.length * 0.62f),
+            (size.height.value - 72f) * 0.6f
+        ).coerceAtLeast(16f)
 
-        val textColor = if (progress >= 0.55f) Color.Black else Color.White
-        val subTextColor = if (progress >= 0.55f) Color(0xFF333333) else Color.Gray
-        val headerTextColor = if (progress >= 0.85f) Color.Black else Color.Gray
-
-        Box(
+        Column(
             modifier = GlanceModifier
                 .fillMaxSize()
-                .background(Color(0xFF141414))
+                .background(ImageProvider(R.drawable.widget_background))
                 .cornerRadius(20.dp)
-                .clickable(actionStartActivity<MainActivity>()),
-            contentAlignment = Alignment.BottomCenter
+                .padding(1.dp)
+                .clickable(actionStartActivity<MainActivity>())
         ) {
-            if (progress > 0f) {
-                Box(
-                    modifier = GlanceModifier
-                        .fillMaxWidth()
-                        .height(fillHeight)
-                        .background(accentColor)
-                ) {}
+            Row(
+                modifier = GlanceModifier
+                    .fillMaxWidth()
+                    .background(ImageProvider(R.drawable.widget_header))
+                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                WidgetText(goalText, minOf(11f, barWidth.value / (goalText.length * 0.65f)))
+                if (!isCompact) {
+                    Spacer(modifier = GlanceModifier.defaultWeight())
+                    WidgetText(remainingText, 11f)
+                }
             }
 
             Column(
                 modifier = GlanceModifier
-                    .fillMaxSize()
-                    .padding(16.dp),
+                    .fillMaxWidth()
+                    .defaultWeight()
+                    .padding(horizontal = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = GlanceModifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = context.getString(R.string.widget_goal, formatNumber(goal)),
-                        style = TextStyle(
-                            color = ColorProvider(headerTextColor),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    )
-                    Spacer(modifier = GlanceModifier.defaultWeight())
-                    Text(
-                        text = remainingText,
-                        style = TextStyle(
-                            color = ColorProvider(headerTextColor),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    )
+                WidgetText(steps, stepsFontSize)
+                WidgetText(if (isCompact) remainingText else context.getString(R.string.label_daily_steps), 12f)
+            }
+
+            Box(modifier = GlanceModifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
+                Box(
+                    modifier = GlanceModifier
+                        .width(barWidth)
+                        .height(6.dp)
+                        .cornerRadius(3.dp)
+                        .background(Color.White.copy(alpha = 0.3f))
+                ) {}
+                if (progress > 0f) {
+                    Box(
+                        modifier = GlanceModifier
+                            .width(barWidth * progress)
+                            .height(6.dp)
+                            .cornerRadius(3.dp)
+                            .background(accentColor)
+                    ) {}
                 }
-
-                Spacer(modifier = GlanceModifier.defaultWeight())
-
-                Text(
-                    text = formatNumber(todaySteps),
-                    style = TextStyle(
-                        color = ColorProvider(textColor),
-                        fontSize = 36.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                )
-
-                Spacer(modifier = GlanceModifier.height(2.dp))
-
-                Text(
-                    text = context.getString(R.string.label_daily_steps),
-                    style = TextStyle(
-                        color = ColorProvider(subTextColor),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-                )
-
-                Spacer(modifier = GlanceModifier.defaultWeight())
             }
         }
+    }
+
+    @Composable
+    private fun WidgetText(text: String, fontSize: Float) {
+        Text(
+            text = text,
+            maxLines = 1,
+            style = TextStyle(
+                color = ColorProvider(Color.White),
+                fontSize = fontSize.sp,
+                fontWeight = FontWeight.Bold
+            )
+        )
     }
 
     private fun formatNumber(num: Int): String {

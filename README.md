@@ -1,6 +1,6 @@
 # Path
 
-> Modified personal build (December 2026), based on Path 2.0.11 by Sidhant. Changes: Vietnamese and English only, unlimited step history with week/month/year views, distance and calories based on height and weight, badges. Not affiliated with or endorsed by the original author. Licensed under GPL-3.0.
+> Modified personal build (December 2026), based on Path 2.0.11 by Sidhant. Changes: Vietnamese and English only, unlimited step history with week/month/year views, distance and calories based on height and weight, badges, BMI, gradient backgrounds, translucent resizable widget; donation link and battery guide removed. Not affiliated with or endorsed by the original author. Licensed under GPL-3.0.
 
 **Privacy-focused, lightweight, and fully open-source step tracking.**
 

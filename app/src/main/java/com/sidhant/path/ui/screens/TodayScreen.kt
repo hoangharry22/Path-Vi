@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sidhant.path.R
+import com.sidhant.path.data.Bmi
+import com.sidhant.path.ui.theme.appBackground
 import com.sidhant.path.ui.theme.SpaceGroteskFontFamily
 import com.sidhant.path.ui.theme.getAccentColor
 import java.util.Locale
@@ -97,6 +99,8 @@ fun TodayScreen(
     activeMinutes: Float,
     accentColorName: String,
     distanceUnit: String = "km",
+    bmi: Bmi?,
+    onOpenSettings: () -> Unit,
     onOpenGoalSetup: () -> Unit,
     onNavigateToStats: () -> Unit
 ) {
@@ -122,7 +126,7 @@ fun TodayScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .appBackground()
     ) {
         Box(
             modifier = Modifier
@@ -142,6 +146,8 @@ fun TodayScreen(
             activeMinutes = activeMinutes,
             textColor = defaultTextColor,
             distanceUnit = distanceUnit,
+            bmi = bmi,
+            onOpenSettings = onOpenSettings,
             onOpenGoalSetup = onOpenGoalSetup,
             onNavigateToStats = onNavigateToStats
         )
@@ -162,6 +168,8 @@ fun TodayScreen(
                 activeMinutes = activeMinutes,
                 textColor = MaterialTheme.colorScheme.onPrimary,
                 distanceUnit = distanceUnit,
+                bmi = bmi,
+                onOpenSettings = onOpenSettings,
                 onOpenGoalSetup = onOpenGoalSetup,
                 onNavigateToStats = onNavigateToStats
             )
@@ -178,6 +186,8 @@ private fun TodayForegroundContent(
     activeMinutes: Float,
     textColor: Color,
     distanceUnit: String = "km",
+    bmi: Bmi?,
+    onOpenSettings: () -> Unit,
     onOpenGoalSetup: () -> Unit,
     onNavigateToStats: () -> Unit
 ) {
@@ -292,6 +302,8 @@ private fun TodayForegroundContent(
         }
 
         Spacer(modifier = Modifier.weight(1f))
+
+        BmiCard(bmi = bmi, onClick = onOpenSettings)
 
         Row(
             modifier = Modifier

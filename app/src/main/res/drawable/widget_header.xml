@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn over widget_background, so the two layers add up to a darker strip. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#80323232" />
+    <corners android:topLeftRadius="19dp" android:topRightRadius="19dp" />
+</shape>

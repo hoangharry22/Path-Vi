@@ -73,6 +73,21 @@ class HistoryAndBadgesTest {
     }
 
     @Test
+    fun bmiCategoryMatchesDisplayedValue() {
+        assertNull(Bmi.of(0, 60))
+        assertNull(Bmi.of(170, 0))
+        assertEquals(20.8f, Bmi.of(155, 50)!!.value, 1e-4f)
+        assertEquals(BmiCategory.NORMAL, Bmi.of(155, 50)!!.category)
+        assertEquals(BmiCategory.UNDERWEIGHT, Bmi(18.4f).category)
+        assertEquals(BmiCategory.NORMAL, Bmi(18.5f).category)
+        assertEquals(BmiCategory.NORMAL, Bmi(22.9f).category)
+        assertEquals(BmiCategory.OVERWEIGHT, Bmi(23f).category)
+        assertEquals(BmiCategory.OBESE, Bmi(25f).category)
+        assertEquals(0f, Bmi(10f).scalePosition, 0f)
+        assertEquals(1f, Bmi(50f).scalePosition, 0f)
+    }
+
+    @Test
     fun badgeBoundaries() {
         assertEquals(0, BadgeProgress(BadgeCategory.STREAK, 2).earnedCount)
         assertEquals(1, BadgeProgress(BadgeCategory.STREAK, 3).earnedCount)
