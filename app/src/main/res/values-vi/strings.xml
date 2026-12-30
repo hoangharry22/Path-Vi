@@ -18,15 +18,15 @@
     <string name="format_kcal">%d kcal</string>
     <string name="format_active_minutes">%d phút</string>
 
-    <string name="welcome_title">Chào mừng đến với Path</string>
+    <string name="welcome_title">Chào mừng đến với Path Vi</string>
     <string name="welcome_description">Ứng dụng đếm bước chân giúp bạn đạt mục tiêu mỗi ngày và duy trì vận động.</string>
     <string name="btn_get_started">BẮT ĐẦU</string>
 
     <string name="onboarding_activity_title">Quyền vận động</string>
-    <string name="onboarding_activity_desc">Path cần quyền nhận dạng hoạt động thể chất để đếm bước chính xác và giúp bạn đạt mục tiêu.</string>
+    <string name="onboarding_activity_desc">Path Vi cần quyền nhận dạng hoạt động thể chất để đếm bước chính xác và giúp bạn đạt mục tiêu.</string>
     <string name="btn_grant_access">CẤP QUYỀN</string>
     <string name="onboarding_battery_title">Chạy không giới hạn</string>
-    <string name="onboarding_battery_desc">Để đếm bước cả khi đã đóng ứng dụng, hãy tắt tối ưu hóa pin cho Path.</string>
+    <string name="onboarding_battery_desc">Để đếm bước cả khi đã đóng ứng dụng, hãy tắt tối ưu hóa pin cho Path Vi.</string>
     <string name="btn_remove_restrictions">BỎ GIỚI HẠN</string>
     <string name="onboarding_notification_title">Luôn cập nhật</string>
     <string name="onboarding_notification_desc">Xem số bước theo thời gian thực trên thanh thông báo để luôn nắm được tiến độ.</string>
@@ -107,11 +107,11 @@
 
     <string name="notif_goal_achieved_title">Đã đạt mục tiêu! 🎉</string>
     <string name="notif_goal_achieved_content">Tuyệt vời! Hôm nay bạn đã đi %s bước!</string>
-    <string name="notif_tracking_title">Path - Đếm bước chân</string>
+    <string name="notif_tracking_title">Path Vi - Đếm bước chân</string>
     <string name="notif_tracking_content">%1$s / %2$s bước (%3$d%%)</string>
     <string name="notif_channel_name">Dịch vụ đếm bước chân</string>
 
-    <string name="widget_initial_text">Bước chân Path</string>
+    <string name="widget_initial_text">Bước chân Path Vi</string>
     <string name="widget_goal">MỤC TIÊU %s</string>
     <string name="widget_remaining">CÒN %s</string>
 

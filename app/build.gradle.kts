@@ -17,11 +17,12 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.sidhant.path"
+        // The code keeps the original package name; only the installed app has its own identity.
+        applicationId = "com.pathvi.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3026
-        versionName = "2.0.11-vi4"
+        versionCode = 3027
+        versionName = "2.0.11-vi5"
     }
 
     androidResources {

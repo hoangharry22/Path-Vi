@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Path</string>
+    <string name="app_name" translatable="false">Path Vi</string>
 
     <string name="tab_today">Today</string>
     <string name="tab_stats">Stats</string>
@@ -20,15 +20,15 @@
     <string name="format_kcal">%d kcal</string>
     <string name="format_active_minutes">%dm</string>
 
-    <string name="welcome_title">Welcome to Path</string>
+    <string name="welcome_title">Welcome to Path Vi</string>
     <string name="welcome_description">Your personal step tracker that helps you reach your daily goals and stay active.</string>
     <string name="btn_get_started">GET STARTED</string>
 
     <string name="onboarding_activity_title">Activity Access</string>
-    <string name="onboarding_activity_desc">Path needs activity recognition to track your steps accurately and help you reach your fitness goals.</string>
+    <string name="onboarding_activity_desc">Path Vi needs activity recognition to track your steps accurately and help you reach your fitness goals.</string>
     <string name="btn_grant_access">GRANT ACCESS</string>
     <string name="onboarding_battery_title">Unrestricted Access</string>
-    <string name="onboarding_battery_desc">To track steps even when the app is closed, please disable battery optimization for Path.</string>
+    <string name="onboarding_battery_desc">To track steps even when the app is closed, please disable battery optimization for Path Vi.</string>
     <string name="btn_remove_restrictions">REMOVE RESTRICTIONS</string>
     <string name="onboarding_notification_title">Stay Updated</string>
     <string name="onboarding_notification_desc">Get real-time step count updates in your notification bar so you always know your progress.</string>
@@ -109,11 +109,11 @@
 
     <string name="notif_goal_achieved_title">Goal Achieved! 🎉</string>
     <string name="notif_goal_achieved_content">Amazing! %s steps today!</string>
-    <string name="notif_tracking_title">Path - Step Tracker</string>
+    <string name="notif_tracking_title">Path Vi - Step Tracker</string>
     <string name="notif_tracking_content">%1$s / %2$s steps (%3$d%%)</string>
     <string name="notif_channel_name">Step Tracking Service</string>
 
-    <string name="widget_initial_text">Path Steps</string>
+    <string name="widget_initial_text">Path Vi Steps</string>
     <string name="widget_goal">GOAL %s</string>
     <string name="widget_remaining">%s REMAINING</string>
 

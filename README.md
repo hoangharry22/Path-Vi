@@ -1,6 +1,6 @@
-# Path
+# Path Vi
 
-> Modified personal build (December 2026), based on Path 2.0.11 by Sidhant. Changes: Vietnamese and English only, unlimited step history with week/month/year views, distance and calories based on height and weight, badges, BMI, gradient backgrounds, translucent resizable widget, pause button; donation link and battery guide removed. Not affiliated with or endorsed by the original author. Licensed under GPL-3.0.
+> **Path Vi** (`com.pathvi.app`) is a modified personal build (December 2026), based on [Path](https://github.com/sidhant947/Path) 2.0.11 by Sidhant. It installs next to the original app. Changes: Vietnamese and English only, unlimited step history with week/month/year views, distance and calories based on height and weight, badges, BMI, gradient backgrounds, resizable widget with four designs, pause button; donation link and battery guide removed. Not affiliated with or endorsed by the original author. Licensed under GPL-3.0.
 
 **Privacy-focused, lightweight, and fully open-source step tracking.**
 
@@ -8,7 +8,7 @@ Path is a modern pedometer designed for those who value their privacy and want a
 
 ## Download
 
-Get the latest version of Path from your preferred source:
+These links lead to the **original Path app**, not to this modified build:
 
 *   **GitHub**: [Latest Releases](https://github.com/sidhant947/Path/releases)   
 *   **IzzyOnDroid**: [Download from IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/com.sidhant.path)

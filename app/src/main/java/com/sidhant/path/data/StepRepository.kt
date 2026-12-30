@@ -364,6 +364,8 @@ class StepRepository(private val context: Context) {
             while (keys.hasNext()) {
                 val key = keys.next()
                 if (key == "last_sensor_total" || key == "tracking_paused") continue
+                // Access to the folder belongs to the installation that made the backup.
+                if (key == "auto_backup_directory_uri" && !canWriteTo(json.optString(key))) continue
                 when (val value = json.get(key)) {
                     is Boolean -> editor.putBoolean(key, value)
                     is Number -> editor.putInt(key, value.toInt())
@@ -385,6 +387,9 @@ class StepRepository(private val context: Context) {
             false
         }
     }
+
+    private fun canWriteTo(uri: String): Boolean =
+        context.contentResolver.persistedUriPermissions.any { it.isWritePermission && it.uri.toString() == uri }
 
     private class ParsedHistory(
         val source: Set<String>,

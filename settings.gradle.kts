@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Path"
+rootProject.name = "Path Vi"
 include(":app")
  
