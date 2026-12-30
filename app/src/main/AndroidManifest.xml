@@ -79,6 +79,10 @@
         </receiver>
 
         <receiver
+            android:name=".receiver.DayChangeReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".widget.PathWidgetReceiver"
             android:enabled="true"
             android:exported="true">

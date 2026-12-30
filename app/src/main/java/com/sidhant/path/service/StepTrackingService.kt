@@ -5,8 +5,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -25,6 +27,7 @@ import com.sidhant.path.MainActivity
 import com.sidhant.path.R
 import com.sidhant.path.data.StepRepository
 import com.sidhant.path.health.HealthConnectManager
+import com.sidhant.path.receiver.DayChangeReceiver
 import com.sidhant.path.widget.PathWidget
 import com.sidhant.path.widget.PathWidgetReceiver
 import kotlinx.coroutines.CoroutineScope
@@ -56,6 +59,18 @@ class StepTrackingService : Service(), SensorEventListener {
         fun getService(): StepTrackingService = this@StepTrackingService
     }
 
+    private val dayReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val isNewDay = repository.handleDateChangeIfNeeded()
+            // The widget may already have started the new day, so a date broadcast always refreshes.
+            if (isNewDay || intent.action != Intent.ACTION_SCREEN_ON) {
+                DayChangeReceiver.schedule(context)
+                throttleUpdates(force = true)
+                onStepsUpdatedListener?.invoke()
+            }
+        }
+    }
+
     override fun onBind(intent: Intent?): IBinder = binder
 
     override fun onCreate() {
@@ -81,6 +96,15 @@ class StepTrackingService : Service(), SensorEventListener {
 
         createNotificationChannel()
         startForegroundServiceInternal()
+
+        val dayFilter = IntentFilter().apply {
+            addAction(Intent.ACTION_DATE_CHANGED)
+            addAction(Intent.ACTION_TIME_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+            addAction(Intent.ACTION_SCREEN_ON)
+        }
+        ContextCompat.registerReceiver(this, dayReceiver, dayFilter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        DayChangeReceiver.schedule(this)
     }
 
     private var lastThrottledUpdate = 0L
@@ -308,6 +332,7 @@ class StepTrackingService : Service(), SensorEventListener {
     }
 
     override fun onDestroy() {
+        unregisterReceiver(dayReceiver)
         sensorManager.unregisterListener(this)
         motionDetector.stop()
         serviceScope.cancel()

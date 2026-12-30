@@ -20,8 +20,8 @@ android {
         applicationId = "com.sidhant.path"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3025
-        versionName = "2.0.11-vi3"
+        versionCode = 3026
+        versionName = "2.0.11-vi4"
     }
 
     androidResources {

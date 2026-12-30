@@ -178,7 +178,7 @@ class StepRepository(private val context: Context) {
         prefs.edit().putStringSet("step_history_list", historySet).apply()
     }
 
-    fun recordStepDelta(delta: Int, isRunning: Boolean) {
+    fun recordStepDelta(delta: Int, isRunning: Boolean) = synchronized(dayLock) {
         val currentToday = getTodaySteps() + delta
         setTodaySteps(currentToday)
 
@@ -205,28 +205,32 @@ class StepRepository(private val context: Context) {
         }
     }
 
+    /** Called from the service, the widget and the app, possibly at the same time. */
     fun handleDateChangeIfNeeded(): Boolean {
+        val isNewDay = synchronized(dayLock) { startNewDayIfNeeded() }
+        if (isNewDay) checkAndPerformAutoBackup()
+        return isNewDay
+    }
+
+    private fun startNewDayIfNeeded(): Boolean {
         val lastDate = getLastSavedDate()
         val todayStr = getCurrentDateString()
+        if (lastDate == todayStr) return false
         if (lastDate.isEmpty()) {
             setLastSavedDate(todayStr)
             return false
         }
-        if (lastDate != todayStr) {
-            val prevSteps = getTodaySteps()
-            if (prevSteps > 0) {
-                storeStepInHistory(lastDate, prevSteps)
-            }
 
-            setTodaySteps(0)
-            setTodayWalkingSteps(0)
-            setTodayRunningSteps(0)
-            setTodayHourlyStepsJson("{}")
-            setLastSavedDate(todayStr)
-            checkAndPerformAutoBackup()
-            return true
+        val prevSteps = getTodaySteps()
+        if (prevSteps > 0) {
+            storeStepInHistory(lastDate, prevSteps)
         }
-        return false
+        setTodaySteps(0)
+        setTodayWalkingSteps(0)
+        setTodayRunningSteps(0)
+        setTodayHourlyStepsJson("{}")
+        setLastSavedDate(todayStr)
+        return true
     }
 
     fun getDistanceUnit(): String = prefs.getString("distance_unit", "km") ?: "km"
@@ -386,6 +390,8 @@ class StepRepository(private val context: Context) {
     )
 
     private companion object {
+        val dayLock = Any()
+
         @Volatile
         var cachedHistory: ParsedHistory? = null
     }

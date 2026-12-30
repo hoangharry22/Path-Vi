@@ -49,6 +49,7 @@ import androidx.glance.unit.ColorProvider
 import com.sidhant.path.MainActivity
 import com.sidhant.path.R
 import com.sidhant.path.data.StepRepository
+import com.sidhant.path.receiver.DayChangeReceiver
 import com.sidhant.path.ui.theme.getAccentColor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -227,6 +228,7 @@ class PathWidget : GlanceAppWidget() {
         suspend fun updateWidget(context: Context) {
             try {
                 val repository = StepRepository(context)
+                repository.handleDateChangeIfNeeded()
                 val todaySteps = repository.getTodaySteps()
                 val goal = repository.getCurrentGoal()
                 val isPaused = repository.isPaused()
@@ -258,6 +260,7 @@ class PathWidgetReceiver : GlanceAppWidgetReceiver() {
         appWidgetIds: IntArray
     ) {
         super.onUpdate(context, appWidgetManager, appWidgetIds)
+        DayChangeReceiver.schedule(context)
         CoroutineScope(Dispatchers.IO).launch {
             PathWidget.updateWidget(context)
         }
