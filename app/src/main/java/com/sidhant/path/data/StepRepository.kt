@@ -11,6 +11,7 @@ import java.io.FileOutputStream
 import java.io.InputStream
 import java.io.OutputStream
 import java.text.SimpleDateFormat
+import java.time.LocalDate
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -119,36 +120,41 @@ class StepRepository(private val context: Context) {
         }
     }
 
-    fun getHistoricalSteps(days: Int = 14): List<DailyStepRecord> {
-        val historySet = prefs.getStringSet("step_history_list", null) ?: emptySet()
-        val records = historySet.mapNotNull { entry ->
+    fun getHistoricalSteps(days: Int = 14): List<DailyStepRecord> = loadHistory().records.take(days)
+
+    /** Steps of every recorded day, including today. */
+    fun getStepsByDay(): Map<LocalDate, Int> {
+        val today = parseHistoryDay(getLastSavedDate()) ?: LocalDate.now()
+        return loadHistory().stepsByDay + (today to getTodaySteps())
+    }
+
+    /**
+     * The history is never trimmed, so it is parsed only when it changes: SharedPreferences returns
+     * the same set instance until a new one is stored.
+     */
+    private fun loadHistory(): ParsedHistory {
+        val source = prefs.getStringSet("step_history_list", null) ?: emptySet()
+        cachedHistory?.let { if (it.source === source) return it }
+
+        val records = source.mapNotNull { entry ->
             val parts = entry.split(":")
             if (parts.size == 2) {
-                val dateStr = parts[0]
-                val steps = parts[1].toIntOrNull() ?: 0
-                val date = parseDate(dateStr)
-                if (date != null) DailyStepRecord(dateStr, date, steps) else null
+                val date = parseDate(parts[0])
+                if (date != null) DailyStepRecord(parts[0], date, parts[1].toIntOrNull() ?: 0) else null
             } else null
         }.sortedByDescending { it.date }
+        val stepsByDay = records.mapNotNull { record ->
+            parseHistoryDay(record.dateStr)?.let { it to record.steps }
+        }.toMap()
 
-        return records.take(days)
+        return ParsedHistory(source, records, stepsByDay).also { cachedHistory = it }
     }
 
     fun storeStepInHistory(dateStr: String, steps: Int) {
         val historySet = prefs.getStringSet("step_history_list", null)?.toMutableSet() ?: mutableSetOf()
         historySet.removeAll { it.startsWith("$dateStr:") }
         historySet.add("$dateStr:$steps")
-
-        val sortedList = historySet.mapNotNull { entry ->
-            val parts = entry.split(":")
-            if (parts.size == 2) {
-                val d = parseDate(parts[0])
-                if (d != null) Triple(parts[0], d, parts[1]) else null
-            } else null
-        }.sortedByDescending { it.second }.take(60)
-
-        val newSet = sortedList.map { "${it.first}:${it.third}" }.toSet()
-        prefs.edit().putStringSet("step_history_list", newSet).apply()
+        prefs.edit().putStringSet("step_history_list", historySet).apply()
     }
 
     fun recordStepDelta(delta: Int, isRunning: Boolean) {
@@ -205,17 +211,24 @@ class StepRepository(private val context: Context) {
     fun getDistanceUnit(): String = prefs.getString("distance_unit", "km") ?: "km"
     fun setDistanceUnit(unit: String) = prefs.edit().putString("distance_unit", unit).apply()
 
+    /** Body measurements; 0 when the user has not entered them. */
+    fun getHeightCm(): Int = prefs.getInt("height_cm", 0)
+    fun setHeightCm(height: Int) = prefs.edit().putInt("height_cm", height).apply()
+
+    fun getWeightKg(): Int = prefs.getInt("weight_kg", 0)
+    fun setWeightKg(weight: Int) = prefs.edit().putInt("weight_kg", weight).apply()
+
     fun getDistance(steps: Int): Float {
         val km = getDistanceKm(steps)
         return if (getDistanceUnit() == "mi") km * 0.621371f else km
     }
 
     fun getDistanceKm(steps: Int): Float {
-        return (steps * 0.705f) / 1000.0f
+        return steps * BodyMetrics.stepLengthMeters(getHeightCm()) / 1000.0f
     }
 
     fun getCalories(steps: Int): Float {
-        return steps * 0.042f
+        return steps * BodyMetrics.kcalPerStep(getHeightCm(), getWeightKg())
     }
 
     fun getActiveMinutes(steps: Int): Float {
@@ -225,23 +238,11 @@ class StepRepository(private val context: Context) {
     fun getStreak(): Int {
         val todaySteps = getTodaySteps()
         var currentStreak = if (todaySteps > 0) 1 else 0
-        val history = getHistoricalSteps(60)
-        if (history.isEmpty()) return currentStreak
-
-        val isoSdf = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-        val historyMap = history.associateBy { isoSdf.format(it.date) }
-        val cal = Calendar.getInstance()
-        cal.add(Calendar.DAY_OF_YEAR, -1)
-
-        while (true) {
-            val targetStr = isoSdf.format(cal.time)
-            val record = historyMap[targetStr]
-            if (record != null && record.steps > 0) {
-                currentStreak++
-                cal.add(Calendar.DAY_OF_YEAR, -1)
-            } else {
-                break
-            }
+        val stepsByDay = loadHistory().stepsByDay
+        var day = LocalDate.now().minusDays(1)
+        while ((stepsByDay[day] ?: 0) > 0) {
+            currentStreak++
+            day = day.minusDays(1)
         }
         return currentStreak
     }
@@ -355,5 +356,16 @@ class StepRepository(private val context: Context) {
         } catch (e: Exception) {
             false
         }
+    }
+
+    private class ParsedHistory(
+        val source: Set<String>,
+        val records: List<DailyStepRecord>,
+        val stepsByDay: Map<LocalDate, Int>
+    )
+
+    private companion object {
+        @Volatile
+        var cachedHistory: ParsedHistory? = null
     }
 }

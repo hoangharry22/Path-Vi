@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DirectionsRun
 import androidx.compose.material.icons.rounded.DirectionsWalk
@@ -75,6 +76,7 @@ fun StatsScreen(
     accentColorName: String,
     distanceUnit: String = "km",
     onOpenSettings: () -> Unit,
+    onOpenHistory: () -> Unit,
     onNavigateToToday: () -> Unit
 ) {
     val accentColor = getAccentColor(accentColorName)
@@ -131,6 +133,15 @@ fun StatsScreen(
                 accentColor = accentColor
             )
 
+            Spacer(modifier = Modifier.height(12.dp))
+
+            FullHistoryButton(
+                cardBg = cardBg,
+                textColor = textColor,
+                accentColor = accentColor,
+                onClick = onOpenHistory
+            )
+
             Spacer(modifier = Modifier.height(24.dp))
 
             BreakdownSection(
@@ -162,6 +173,15 @@ fun StatsScreen(
                 textColor = textColor,
                 accentColor = accentColor,
                 distanceUnit = distanceUnit
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            BadgesSection(
+                lifetimeSteps = lifetimeSteps,
+                bestDaySteps = pbSteps,
+                bestStreak = pbStreak,
+                accentColor = accentColor
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -351,6 +371,39 @@ private fun BuyMeACoffeeButton(
 }
 
 @Composable
+private fun FullHistoryButton(
+    cardBg: Color,
+    textColor: Color,
+    accentColor: Color,
+    onClick: () -> Unit
+) {
+    Button(
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(52.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = cardBg, contentColor = textColor),
+        elevation = ButtonDefaults.buttonElevation(0.dp)
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.CalendarMonth,
+            contentDescription = null,
+            tint = accentColor,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = stringResource(R.string.btn_view_full_history),
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = SpaceGroteskFontFamily,
+            color = textColor
+        )
+    }
+}
+
+@Composable
 private fun ActivityChartSection(
     todaySteps: Int,
     goal: Int,
@@ -435,7 +488,7 @@ private fun ActivityChartSection(
                             )
                         }
                         Spacer(modifier = Modifier.height(8.dp))
-                        val dayLabel = if (isToday) stringResource(R.string.day_initial_today) else SimpleDateFormat("E", Locale.getDefault()).format(record.date).take(1)
+                        val dayLabel = if (isToday) stringResource(R.string.day_initial_today) else shortDayLabel(record.date)
                         Text(
                             text = dayLabel,
                             fontSize = 12.sp,

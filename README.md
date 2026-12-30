@@ -1,5 +1,7 @@
 # Path
 
+> Modified personal build (December 2026), based on Path 2.0.11 by Sidhant. Changes: Vietnamese and English only, unlimited step history with week/month/year views, distance and calories based on height and weight, badges. Not affiliated with or endorsed by the original author. Licensed under GPL-3.0.
+
 **Privacy-focused, lightweight, and fully open-source step tracking.**
 
 Path is a modern pedometer designed for those who value their privacy and want a clean, no-nonsense way to track their daily activity.

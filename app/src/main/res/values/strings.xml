@@ -56,7 +56,7 @@
     <string name="time_morning">MORNING</string>
     <string name="time_afternoon">AFTERNOON</string>
     <string name="time_evening">EVENING</string>
-    <string name="label_personal_records">PERSONAL RECORDS &amp; BADGES</string>
+    <string name="label_personal_records">PERSONAL RECORDS</string>
     <string name="label_all_time_best">ALL-TIME BEST</string>
     <string name="label_best_streak">BEST STREAK</string>
     <string name="format_days_count">%d DAYS</string>
@@ -129,4 +129,36 @@
     <string name="widget_initial_text">Path Steps</string>
     <string name="widget_goal">GOAL %s</string>
     <string name="widget_remaining">%s REMAINING</string>
+
+    <string name="title_history">HISTORY</string>
+    <string name="btn_view_full_history">VIEW FULL HISTORY</string>
+    <string name="period_week">WEEK</string>
+    <string name="period_month">MONTH</string>
+    <string name="period_year">YEAR</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_previous_period">Previous period</string>
+    <string name="cd_next_period">Next period</string>
+    <string name="label_total_steps">TOTAL STEPS</string>
+    <string name="label_daily_average">DAILY AVERAGE</string>
+    <string name="label_best_day">BEST DAY</string>
+    <string name="format_active_days">%d active days</string>
+    <string name="history_empty">No steps recorded in this period.</string>
+
+    <string name="section_body">BODY MEASUREMENTS</string>
+    <string name="label_height_cm">HEIGHT (CM)</string>
+    <string name="label_weight_kg">WEIGHT (KG)</string>
+    <string name="desc_body">Used to estimate distance and calories. Leave blank to use the averages of 170 cm and 70 kg. Stored only on this device.</string>
+    <string name="error_height">Height must be between %1$d and %2$d cm.</string>
+    <string name="error_weight">Weight must be between %1$d and %2$d kg.</string>
+    <string name="format_step_length">Estimated step length: %d cm</string>
+
+    <string name="label_badges">BADGES</string>
+    <string name="badge_lifetime">Total steps</string>
+    <string name="badge_best_day">Steps in one day</string>
+    <string name="badge_streak">Days in a row</string>
+    <string name="badge_steps_to_next">%s steps to the next badge</string>
+    <string name="badge_days_to_next">%d days to the next badge</string>
+    <string name="badge_all_earned">All badges earned!</string>
+    <string name="cd_badge_earned">%s, earned</string>
+    <string name="cd_badge_locked">%s, not earned yet</string>
 </resources>

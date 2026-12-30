@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import com.sidhant.path.data.StepRepository
 import com.sidhant.path.service.StepTrackingService
 import com.sidhant.path.ui.screens.GoalSetupScreen
+import com.sidhant.path.ui.screens.HistoryScreen
 import com.sidhant.path.ui.screens.OnboardingScreen
 import com.sidhant.path.ui.screens.SettingsScreen
 import com.sidhant.path.ui.screens.StatsScreen
@@ -31,7 +32,7 @@ import com.sidhant.path.widget.PathWidget
 
 import androidx.activity.compose.BackHandler
 
-enum class ScreenState { WELCOME, ONBOARDING, GOAL_SETUP, MAIN, SETTINGS }
+enum class ScreenState { WELCOME, ONBOARDING, GOAL_SETUP, MAIN, SETTINGS, HISTORY }
 enum class MainTab { TODAY, STATS }
 
 class MainActivity : AppCompatActivity() {
@@ -153,10 +154,22 @@ class MainActivity : AppCompatActivity() {
                                     accentColorName = accentColorName,
                                     distanceUnit = repository.getDistanceUnit(),
                                     onOpenSettings = { currentScreen = ScreenState.SETTINGS },
+                                    onOpenHistory = { currentScreen = ScreenState.HISTORY },
                                     onNavigateToToday = { currentTab = MainTab.TODAY }
                                 )
                             }
                         }
+                    }
+
+                    ScreenState.HISTORY -> {
+                        BackHandler { currentScreen = ScreenState.MAIN }
+                        HistoryScreen(
+                            stepsByDay = repository.getStepsByDay(),
+                            distanceOf = repository::getDistance,
+                            accentColorName = accentColorName,
+                            distanceUnit = repository.getDistanceUnit(),
+                            onBack = { currentScreen = ScreenState.MAIN }
+                        )
                     }
 
                     ScreenState.SETTINGS -> {

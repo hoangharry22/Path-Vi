@@ -21,7 +21,11 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 3023
-        versionName = "2.0.11"
+        versionName = "2.0.11-vi1"
+    }
+
+    androidResources {
+        localeFilters += listOf("en", "vi")
     }
 
     dependenciesInfo {
@@ -81,6 +85,8 @@ dependencies {
     implementation(libs.androidx.glance.material3)
 
     implementation(libs.androidx.health.connect)
+
+    testImplementation(libs.junit)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

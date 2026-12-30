@@ -30,6 +30,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBackIos
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.material.icons.rounded.AccessibilityNew
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.DeveloperMode
 import androidx.compose.material.icons.rounded.Folder
@@ -80,7 +81,9 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 import com.sidhant.path.health.HealthConnectManager
+import com.sidhant.path.data.BodyMetrics
 import com.sidhant.path.data.StepRepository
 import com.sidhant.path.ui.theme.SpaceGroteskFontFamily
 import com.sidhant.path.ui.theme.getAccentColor
@@ -105,6 +108,8 @@ fun SettingsScreen(
     var weekendGoalText by remember { mutableStateOf(repository.getGoalWeekend().toString()) }
 
     var motionSensitivity by remember { mutableStateOf(repository.getMotionSensitivity()) }
+    var heightText by remember { mutableStateOf(measurementText(repository.getHeightCm())) }
+    var weightText by remember { mutableStateOf(measurementText(repository.getWeightKg())) }
     var selectedDistanceUnit by remember { mutableStateOf(repository.getDistanceUnit()) }
 
     val healthConnectManager = remember { HealthConnectManager(context) }
@@ -192,6 +197,8 @@ fun SettingsScreen(
                 flexibleGoals = repository.isFlexibleGoalsEnabled()
                 weekdayGoalText = repository.getGoalWeekday().toString()
                 weekendGoalText = repository.getGoalWeekend().toString()
+                heightText = measurementText(repository.getHeightCm())
+                weightText = measurementText(repository.getWeightKg())
                 selectedDistanceUnit = repository.getDistanceUnit()
                 motionSensitivity = repository.getMotionSensitivity()
                 healthConnectEnabled = repository.isHealthConnectEnabled()
@@ -650,6 +657,25 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(28.dp))
 
+            SectionHeader(stringResource(R.string.section_body), Icons.Rounded.AccessibilityNew, currentAccentColor)
+            Spacer(modifier = Modifier.height(12.dp))
+            BodySection(
+                heightText = heightText,
+                weightText = weightText,
+                onHeightChange = {
+                    heightText = it
+                    repository.setHeightCm(it.toIntOrNull()?.takeIf { cm -> cm in BodyMetrics.HEIGHT_RANGE_CM } ?: 0)
+                    onThemeOrAccentChanged()
+                },
+                onWeightChange = {
+                    weightText = it
+                    repository.setWeightKg(it.toIntOrNull()?.takeIf { kg -> kg in BodyMetrics.WEIGHT_RANGE_KG } ?: 0)
+                    onThemeOrAccentChanged()
+                }
+            )
+
+            Spacer(modifier = Modifier.height(28.dp))
+
             SectionHeader(stringResource(R.string.section_motion_calibration), Icons.Rounded.Tune, currentAccentColor)
             Spacer(modifier = Modifier.height(12.dp))
             Box(
@@ -1068,6 +1094,72 @@ private fun SectionHeader(title: String, icon: ImageVector, accentColor: Color) 
             color = Color.Gray
         )
     }
+}
+
+private fun measurementText(value: Int): String = if (value > 0) value.toString() else ""
+
+@Composable
+private fun BodySection(
+    heightText: String,
+    weightText: String,
+    onHeightChange: (String) -> Unit,
+    onWeightChange: (String) -> Unit
+) {
+    val heightRange = BodyMetrics.HEIGHT_RANGE_CM
+    val weightRange = BodyMetrics.WEIGHT_RANGE_KG
+    val heightInvalid = heightText.isNotEmpty() && heightText.toIntOrNull() !in heightRange
+    val weightInvalid = weightText.isNotEmpty() && weightText.toIntOrNull() !in weightRange
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(20.dp))
+            .padding(16.dp)
+    ) {
+        Row(modifier = Modifier.fillMaxWidth()) {
+            InputField(
+                label = stringResource(R.string.label_height_cm),
+                value = heightText,
+                onValueChange = onHeightChange,
+                modifier = Modifier.weight(1f)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            InputField(
+                label = stringResource(R.string.label_weight_kg),
+                value = weightText,
+                onValueChange = onWeightChange,
+                modifier = Modifier.weight(1f)
+            )
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        if (heightInvalid) {
+            BodyNote(
+                stringResource(R.string.error_height, heightRange.first, heightRange.last),
+                MaterialTheme.colorScheme.error
+            )
+        }
+        if (weightInvalid) {
+            BodyNote(
+                stringResource(R.string.error_weight, weightRange.first, weightRange.last),
+                MaterialTheme.colorScheme.error
+            )
+        }
+        val stepLengthCm = (BodyMetrics.stepLengthMeters(heightText.toIntOrNull() ?: 0) * 100).roundToInt()
+        BodyNote(stringResource(R.string.format_step_length, stepLengthCm), MaterialTheme.colorScheme.onSurface)
+        BodyNote(stringResource(R.string.desc_body), Color.Gray)
+    }
+}
+
+@Composable
+private fun BodyNote(text: String, color: Color) {
+    Text(
+        text = text,
+        fontSize = 12.sp,
+        fontFamily = SpaceGroteskFontFamily,
+        color = color,
+        lineHeight = 16.sp,
+        modifier = Modifier.padding(bottom = 4.dp)
+    )
 }
 
 @Composable
