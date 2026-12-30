@@ -21,8 +21,8 @@ android {
         applicationId = "com.pathvi.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3027
-        versionName = "2.0.11-vi5"
+        versionCode = 3028
+        versionName = "2.0.11-vi6"
     }
 
     androidResources {
